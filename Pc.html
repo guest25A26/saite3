@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<title>日本AIナビ | PC版</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+font-family:
+-apple-system,
+BlinkMacSystemFont,
+"Segoe UI",
+"Yu Gothic",
+sans-serif;
+
+background:
+linear-gradient(
+135deg,
+#dfe9f3,
+#ffffff
+);
+
+color:#222;
+
+height:100vh;
+overflow:hidden;
+
+transition:0.3s;
+}
+
+/* ダーク */
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .card{
+background:#1e1e1e;
+}
+
+.dark input,
+.dark select{
+background:#333;
+color:white;
+}
+
+.dark header{
+background:#1a1a1a;
+border-bottom:1px solid #333;
+}
+
+.dark .historyMenu{
+background:#1e1e1e;
+}
+
+.dark .historyItem{
+background:#333;
+color:white;
+}
+
+.dark .result{
+background:#2b2b2b;
+}
+
+/* ヘッダー */
+
+header{
+height:75px;
+background:white;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:0 30px;
+
+border-bottom:1px solid #ddd;
+
+position:relative;
+z-index:1000;
+
+box-shadow:
+0 2px 12px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.headerMenu{
+display:flex;
+gap:20px;
+align-items:center;
+}
+
+.headerBtn{
+background:none;
+border:none;
+font-size:16px;
+cursor:pointer;
+color:#555;
+
+width:auto;
+padding:0;
+margin:0;
+}
+
+/* 履歴 */
+
+.historyMenu{
+
+position:absolute;
+
+top:85px;
+right:20px;
+
+width:320px;
+
+background:white;
+
+border-radius:20px;
+
+padding:18px;
+
+box-shadow:
+0 8px 30px rgba(0,0,0,0.15);
+
+z-index:999;
+}
+
+.historyTop{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+margin-bottom:12px;
+}
+
+.clearBtn{
+
+background:#dc3545;
+color:white;
+
+border:none;
+
+padding:8px 14px;
+
+border-radius:12px;
+
+font-size:13px;
+
+cursor:pointer;
+
+width:auto;
+margin:0;
+}
+
+.historyItem{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+border:none;
+
+border-radius:14px;
+
+background:#f3f4f7;
+
+cursor:pointer;
+
+text-align:left;
+
+font-size:15px;
+}
+
+/* メイン */
+
+.main{
+height:calc(100vh - 75px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+}
+
+/* カード */
+
+.card{
+width:100%;
+max-width:900px;
+
+background:white;
+
+border-radius:30px;
+
+padding:35px;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,0.1);
+}
+
+/* タイトル */
+
+.title{
+font-size:38px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.sub{
+font-size:15px;
+color:gray;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+/* 入力 */
+
+input,
+select{
+width:100%;
+
+padding:18px;
+
+margin-top:14px;
+
+border:none;
+border-radius:16px;
+
+background:#f4f5f8;
+
+font-size:16px;
+}
+
+/* ボタン */
+
+button{
+width:100%;
+
+padding:18px;
+
+margin-top:14px;
+
+border:none;
+border-radius:16px;
+
+font-size:16px;
+font-weight:bold;
+
+cursor:pointer;
+}
+
+/* ボタン色 */
+
+.login{
+background:#007bff;
+color:white;
+}
+
+.new{
+background:#28a745;
+color:white;
+}
+
+.register{
+background:#ff9800;
+color:white;
+}
+
+.nav{
+background:#17a2b8;
+color:white;
+}
+
+.ai{
+background:
+linear-gradient(
+45deg,
+#ff9800,
+#ff5722
+);
+
+color:white;
+}
+
+.gps{
+background:#ff9800;
+color:white;
+}
+
+.route{
+background:
+linear-gradient(
+45deg,
+#7b1fff,
+#b84dff
+);
+
+color:white;
+}
+
+/* 横並び */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+align-items:start;
+}
+
+/* 結果 */
+
+.result{
+margin-top:18px;
+
+background:#fafafa;
+
+padding:18px;
+
+border-radius:18px;
+}
+
+.resultTitle{
+font-weight:bold;
+margin-bottom:10px;
+font-size:18px;
+}
+
+/* 非表示 */
+
+.hidden{
+display:none;
+}
+
+</style>
+
+<script>
+
+/* データ */
+
+var users =
+JSON.parse(
+localStorage.getItem("users")
+) || {};
+
+var loginUser =
+localStorage.getItem("loginUser");
+
+var historyList =
+JSON.parse(
+localStorage.getItem("history")
+) || [];
+
+/* 起動 */
+
+window.onload=function(){
+
+if(loginUser && users[loginUser]){
+
+showMain(loginUser);
+
+}
+
+showHistory();
+
+}
+
+/* ログイン */
+
+function login(){
+
+var id=
+document.getElementById("id").value;
+
+var pw=
+document.getElementById("pw").value;
+
+if(
+users[id] &&
+users[id].pw===btoa(pw)
+){
+
+localStorage.setItem(
+"loginUser",
+id
+);
+
+showMain(id);
+
+}else{
+
+alert("ログイン失敗");
+
+}
+
+}
+
+/* 登録 */
+
+function register(){
+
+var id=
+document.getElementById("newid").value;
+
+var name=
+document.getElementById("newname").value;
+
+var pw=
+document.getElementById("newpw").value;
+
+if(id==""||name==""||pw==""){
+
+alert("入力してください");
+return;
+
+}
+
+users[id]={
+
+name:name,
+pw:btoa(pw)
+
+};
+
+localStorage.setItem(
+"users",
+JSON.stringify(users)
+);
+
+alert("登録完了");
+
+location.reload();
+
+}
+
+/* 表示 */
+
+function showMain(id){
+
+document.getElementById("loginBox")
+.style.display="none";
+
+document.getElementById("newBox")
+.style.display="none";
+
+document.getElementById("mainBox")
+.style.display="block";
+
+document.getElementById("userId")
+.innerText=id;
+
+document.getElementById("userName")
+.innerText=users[id].name;
+
+}
+
+/* ログアウト */
+
+function logout(){
+
+localStorage.removeItem(
+"loginUser"
+);
+
+location.reload();
+
+}
+
+/* GoogleMap */
+
+function go(place){
+
+window.open(
+"https://www.google.com/maps/search/" +
+encodeURIComponent(place),
+"_blank"
+);
+
+}
+
+/* 履歴 */
+
+function showHistory(){
+
+var html="";
+
+historyList.forEach(function(h){
+
+html+=`
+
+<button
+class="historyItem"
+onclick="go('${h}')">
+
+🔍 ${h}
+
+</button>
+
+`;
+
+});
+
+if(historyList.length===0){
+
+html=`
+<div style="font-size:14px;color:gray;">
+履歴はありません
+</div>
+`;
+
+}
+
+document.getElementById("historyList")
+.innerHTML=html;
+
+}
+
+function saveHistory(word){
+
+historyList.unshift(word);
+
+historyList=
+[...new Set(historyList)];
+
+historyList=
+historyList.slice(0,5);
+
+localStorage.setItem(
+"history",
+JSON.stringify(historyList)
+);
+
+showHistory();
+
+}
+
+function deleteHistory(){
+
+historyList=[];
+
+localStorage.removeItem("history");
+
+showHistory();
+
+}
+
+function toggleHistory(){
+
+document
+.getElementById("historyMenu")
+.classList.toggle("hidden");
+
+}
+
+/* 検索 */
+
+function searchPlace(){
+
+var word=
+document.getElementById("search").value;
+
+if(word==""){
+
+alert("検索してください");
+return;
+
+}
+
+saveHistory(word);
+
+go(word);
+
+}
+
+/* AI */
+
+function aiRecommend(){
+
+var place=
+document.getElementById("search").value;
+
+if(place==""){
+
+alert("場所入力");
+return;
+
+}
+
+saveHistory(place);
+
+var genre=
+document.getElementById("genre").value;
+
+if(genre==="自動"){
+
+var hour=
+new Date().getHours();
+
+if(hour<10) genre="カフェ";
+else if(hour<14) genre="ランチ";
+else if(hour<17) genre="スイーツ";
+else if(hour<21) genre="ディナー";
+else genre="居酒屋";
+
+}
+
+var result=
+place+" おすすめ "+genre;
+
+document.getElementById("result")
+.innerHTML=`
+
+<div class="result">
+
+<div class="resultTitle">
+${result}
+</div>
+
+<button
+class="nav"
+onclick="go('${result}')">
+
+地図で見る
+
+</button>
+
+</div>
+
+`;
+
+}
+
+/* 現在地 */
+
+function nearMe(){
+
+navigator.geolocation
+.getCurrentPosition(function(pos){
+
+var lat=pos.coords.latitude;
+
+var lon=pos.coords.longitude;
+
+window.open(
+"https://www.google.com/maps/search/飲食店/@"+
+lat+","+lon+",15z",
+"_blank"
+);
+
+});
+
+}
+
+/* ルート途中 */
+
+function routePickup(){
+
+var start=
+document.getElementById("start").value;
+
+var goal=
+document.getElementById("goal").value;
+
+if(start=="" || goal==""){
+
+alert("出発地と目的地を入力");
+return;
+
+}
+
+var url=
+"https://www.google.com/maps/search/" +
+encodeURIComponent(
+start+"から"+goal+
+"のルート途中 飲食店"
+);
+
+window.open(url,"_blank");
+
+}
+
+/* ダーク */
+
+function toggleDark(){
+
+document.body
+.classList.toggle("dark");
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+ 日本AIナビ
+</div>
+
+<div class="headerMenu">
+
+<button
+class="headerBtn"
+onclick="toggleDark()">
+🌙/🌞
+</button>
+
+<button
+class="headerBtn"
+onclick="toggleHistory()">
+履歴
+</button>
+
+<button
+class="headerBtn"
+onclick="window.open('https://translate.google.com/?hl=ja','_blank')">
+🌐 Google翻訳
+</button>
+
+<button
+class="headerBtn"
+onclick="logout()">
+ログアウト
+</button>
+
+</div>
+
+</header>
+
+<!-- 履歴 -->
+
+<div
+id="historyMenu"
+class="historyMenu hidden">
+
+<div class="historyTop">
+
+<h3>検索履歴</h3>
+
+<button
+class="clearBtn"
+onclick="deleteHistory()">
+削除
+</button>
+
+</div>
+
+<div id="historyList"></div>
+
+</div>
+
+<!-- メイン -->
+
+<div class="main">
+
+<!-- ログイン -->
+
+<div
+class="card"
+id="loginBox">
+
+<div class="title">
+ログイン
+</div>
+
+<div class="sub">
+日本AIナビへようこそ
+</div>
+
+<input
+id="id"
+placeholder="ID">
+
+<input
+id="pw"
+type="password"
+placeholder="パスワード">
+
+<button
+class="login"
+onclick="login()">
+
+ログイン
+
+</button>
+
+<button
+class="new"
+onclick="
+document.getElementById('loginBox').style.display='none';
+document.getElementById('newBox').style.display='block';
+">
+
+新規登録
+
+</button>
+
+</div>
+
+<!-- 新規登録 -->
+
+<div
+class="card hidden"
+id="newBox">
+
+<div class="title">
+新規登録
+</div>
+
+<input
+id="newid"
+placeholder="ID">
+
+<input
+id="newname"
+placeholder="名前">
+
+<input
+id="newpw"
+type="password"
+placeholder="パスワード">
+
+<button
+class="register"
+onclick="register()">
+
+登録
+
+</button>
+
+</div>
+
+<!-- メイン -->
+
+<div
+class="card hidden"
+id="mainBox">
+
+<div class="title">
+ 日本AIナビ
+</div>
+
+<div class="sub">
+AIが現在地や地域から
+おすすめ飲食店を提案します
+</div>
+
+<div class="sub">
+
+ID：
+<span id="userId"></span>
+
+<br>
+
+名前：
+<span id="userName"></span>
+
+</div>
+
+<div class="grid">
+
+<!-- 左 -->
+
+<div>
+
+<input
+id="search"
+placeholder="例：渋谷">
+
+<select id="genre">
+
+<option>自動</option>
+<option>ラーメン</option>
+<option>カフェ</option>
+<option>焼肉</option>
+<option>居酒屋</option>
+<option>寿司</option>
+<option>スイーツ</option>
+
+</select>
+
+<button
+class="nav"
+onclick="searchPlace()">
+
+検索
+
+</button>
+
+<button
+class="ai"
+onclick="aiRecommend()">
+
+✨ AIおすすめ
+
+</button>
+
+</div>
+
+<!-- 右 -->
+
+<div>
+
+<input
+id="start"
+placeholder="出発地">
+
+<input
+id="goal"
+placeholder="目的地">
+
+<button
+class="route"
+onclick="routePickup()">
+
+🛣 ルート途中の店を探す
+
+</button>
+
+<button
+class="gps"
+onclick="nearMe()">
+
+📍 現在地周辺
+
+</button>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>

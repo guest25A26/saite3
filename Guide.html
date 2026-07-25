@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<title>日本AIナビ ガイド</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:"Yu Gothic", sans-serif;
+background:#f5f6fa;
+color:#222;
+line-height:1.8;
+}
+
+/* ヘッダー */
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:#111;
+color:white;
+padding:18px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* 全体コンテナ */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+/* セクション */
+
+section{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+
+/* ヘッダーに隠れない調整 */
+scroll-margin-top:120px;
+}
+
+/* 見出し */
+
+h2{
+border-left:5px solid #17a2b8;
+padding-left:10px;
+}
+
+/* リンク */
+
+a{
+text-decoration:none;
+color:#007bff;
+font-weight:bold;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+/* リスト */
+
+ul{
+padding-left:20px;
+}
+
+/* ボタン */
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+font-weight:bold;
+}
+
+/* TOPに戻るボタン */
+
+.topBtn{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#17a2b8;
+color:white;
+}
+
+/* フッター */
+
+.footer{
+text-align:center;
+margin-top:10px;
+font-size:10px;
+color:#aaa;
+padding:5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+日本AIナビ 使い方ガイド
+</header>
+
+<div class="container">
+
+<!-- 目次 -->
+
+<section>
+
+<h2>📚 目次</h2>
+
+<ul>
+
+<li><a href="#about">🌐 サービス概要</a></li>
+
+<li><a href="#mobile">📱 スマホ版</a></li>
+
+<li><a href="#pc">💻 PC版</a></li>
+
+<li><a href="#search">🔍 検索機能</a></li>
+
+<li><a href="#ai">🤖 AIおすすめ</a></li>
+
+<li><a href="#gps">📍 現在地機能</a></li>
+
+<li><a href="#history">🗂 履歴機能</a></li>
+
+<li><a href="#dark">🌙 ダークモード</a></li>
+
+<li><a href="#tech">⚙ 技術仕様</a></li>
+
+</ul>
+
+</section>
+
+<!-- サービス概要 -->
+
+<section id="about">
+
+<h2>🌐 サービス概要</h2>
+
+<p>
+日本AIナビは、<br>
+現在地や地域名から<br>
+おすすめ飲食店を検索できる<br>
+AIグルメナビサービスです。
+</p>
+
+</section>
+
+<!-- スマホ版 -->
+
+<section id="mobile">
+
+<h2>📱 スマホ版</h2>
+
+<p>
+スマホ向けの<br>
+シンプルUI版です。
+</p>
+
+<ul>
+
+<li>現在地検索</li>
+
+<li>AIおすすめ</li>
+
+<li>履歴保存</li>
+
+<li>ダークモード</li>
+
+</ul>
+
+</section>
+
+<!-- PC版 -->
+
+<section id="pc">
+
+<h2>💻 PC版</h2>
+
+<p>
+PC向けの<br>
+2カラムUI版です。
+</p>
+
+<ul>
+
+<li>広い画面対応</li>
+
+<li>履歴一覧</li>
+
+<li>AIカード表示</li>
+
+<li>分析向けUI</li>
+
+</ul>
+
+</section>
+
+<!-- 検索機能 -->
+
+<section id="search">
+
+<h2>🔍 検索機能</h2>
+
+<p>
+検索欄に地名を入力して<br>
+GoogleMap検索できます。
+</p>
+
+<p>
+例：渋谷 / 新宿 / 横浜
+</p>
+
+</section>
+
+<!-- AIおすすめ -->
+
+<section id="ai">
+
+<h2>🤖 AIおすすめ</h2>
+
+<p>
+時間帯によって<br>
+おすすめジャンルを<br>
+自動変更します。
+</p>
+
+<ul>
+
+<li>朝 → カフェ</li>
+
+<li>昼 → ランチ</li>
+
+<li>夕方 → スイーツ</li>
+
+<li>夜 → ディナー</li>
+
+<li>深夜 → 居酒屋</li>
+
+</ul>
+
+</section>
+
+<!-- 現在地機能 -->
+
+<section id="gps">
+
+<h2>📍 現在地機能</h2>
+
+<p>
+GPSを利用して<br>
+現在地周辺の飲食店を<br>
+検索できます。
+</p>
+
+</section>
+
+<!-- 履歴機能 -->
+
+<section id="history">
+
+<h2>🗂 履歴機能</h2>
+
+<p>
+検索履歴は<br>
+最大5件保存されます。
+</p>
+
+</section>
+
+<!-- ダークモード -->
+
+<section id="dark">
+
+<h2>🌙 ダークモード</h2>
+
+<p>
+ボタン1つで<br>
+ダークモードへ<br>
+切り替えできます。
+</p>
+
+</section>
+
+<!-- 技術仕様 -->
+
+<section id="tech">
+
+<h2>⚙ 技術仕様</h2>
+
+<ul>
+
+<li>HTML</li>
+
+<li>CSS</li>
+
+<li>JavaScript</li>
+
+<li>localStorage</li>
+
+<li>Google Maps</li>
+
+<li>Geolocation API</li>
+
+</ul>
+
+</section>
+
+<!-- トップページへ戻る -->
+
+<div style="text-align:center; margin-top:30px;">
+
+<a href="index.html">
+
+<button style="background:#007bff; color:white;">
+
+🏠 トップページへ戻る
+
+</button>
+
+</a>
+
+</div>
+
+<!-- フッター -->
+
+<div class="footer">
+
+Japanese AI Navi Guide
+
+</div>
+
+</div>
+
+<!-- TOPへ戻るボタン -->
+
+<button class="topBtn" onclick="window.scrollTo(0,0)">
+
+⬆ TOP
+
+</button>
+
+</body>
+</html>
